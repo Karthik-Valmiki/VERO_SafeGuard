@@ -77,6 +77,7 @@ app.add_middleware(
         "http://localhost:80",    # docker rider app
         "http://localhost",       # docker (port 80 default)
         "http://localhost:8080",  # docker admin panel
+        "http://localhost:8880",  # docker admin panel (alt port)
     ],
     allow_credentials=True,
     allow_methods=["*"],

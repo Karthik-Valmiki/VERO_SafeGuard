@@ -5,8 +5,8 @@
 #   docker compose up --build
 #
 # The app opens at http://localhost
-# Admin dashboard at http://localhost:8080
-# Backend API docs at http://localhost:8000/docs
+# Admin dashboard at http://localhost:8880 (override with ADMIN_PORT)
+# Backend API docs at http://localhost:8800/docs (override with BACKEND_PORT)
 #
 # All secrets (DB password, Razorpay keys, admin API key) are loaded from
 # the .env file in this directory.  Copy .env.example → .env first.
@@ -67,7 +67,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8800}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -124,7 +124,7 @@ services:
         CACHE_BUSTER: "172138"
       cache_from: []
     ports:
-      - "8080:80"
+      - "${ADMIN_PORT:-8880}:80"
     restart: unless-stopped
     depends_on:
       backend:
